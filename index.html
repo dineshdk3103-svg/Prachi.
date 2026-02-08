@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prachi ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .word {
+    position: absolute;
+    color: #ff6aa9;
+    font-size: 14px;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff6aa9;
+    white-space: nowrap;
+    animation: flow 6s linear infinite;
+  }
+
+  @keyframes flow {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="heart"></div>
+
+<script>
+  const text = "Prachi";   // 👈 name changed here
+  const points = 220;
+  const scale = 12;
+  const heart = document.getElementById("heart");
+
+  for (let i = 0; i < points; i++) {
+    const t = (Math.PI * 2 * i) / points;
+
+    const x = scale * 16 * Math.pow(Math.sin(t), 3);
+    const y = -scale * (
+      13 * Math.cos(t)
+      - 5 * Math.cos(2 * t)
+      - 2 * Math.cos(3 * t)
+      - Math.cos(4 * t)
+    );
+
+    const span = document.createElement("span");
+    span.className = "word";
+    span.innerText = text;
+
+    span.style.left = x + "px";
+    span.style.top = y + "px";
+    span.style.animationDelay = `${i * 0.03}s`;
+
+    heart.appendChild(span);
+  }
+</script>
+
+</body>
+</html>
